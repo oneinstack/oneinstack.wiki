@@ -31,56 +31,36 @@ You must specify port numbers (for TCP):
 * Provide local backup and remote backup (rsync between servers),Alibaba cloud OSS backup(Intranet) script
 
 ### Application Installation Directories
-Nginx install directory: /usr/local/nginx
+* Nginx install directory: `/usr/local/nginx`
+* Tomcat install directory: `/usr/local/tomcat`
+* JDK install directory: `/usr/java/jdk-$jdk_version`
+* Database install directory: `/usr/local/mysql` or `/usr/local/mariadb`
+* Database data directory: `/data/mysql` or `/data/mariadb`
+* Database Configuration File: `/etc/my.cnf`
+* PHP install directory: `/usr/local/php`
+* PHP Configuration Path: `/usr/local/php/etc`
+* PHP Configuration File: `/usr/local/php/etc/php.ini`
+* PHP Additional .ini File: `/usr/local/php/etc/php.d/`
+* Memcached install directory: `/usr/local/memcached`
+* Memcached Configuration File: `/etc/init.d/memcached`
+* Redis install directory: `/usr/local/redis`
+* Redis Configuration File: `/usr/local/redis/etc/redis.conf`
+* Web Context document root:  `/data/wwwroot/default`
+* phpMyAdmin install directory: `/data/wwwroot/default/phpMyAdmin`
+* Web logs directory: `/data/wwwlogs`
+* Index demo url: `http://<Public net IP>`
+* Opcache Control Panel url: `http://<Global IP Address>/ocp.php`
+* phpmyadmin url: `http://<Public net IP>/phpMyAdmin`  #Pay attention to upper and lower case, rename or delete for security advice
+* PHP Proberv url: `http://<Public net IP>/proberv.php`
 
-Tomcat install directory: /usr/local/tomcat
-
-JDK install directory: /usr/java/jdk-$jdk_version
-
-Database install directory: /usr/local/mysql or /usr/local/mariadb
-
-Database data directory: /data/mysql or /data/mariadb
-
-Database Configuration File: /etc/my.cnf
-
-PHP install directory: /usr/local/php
-
-PHP Configuration Path: /usr/local/php/etc
-
-PHP Configuration File: /usr/local/php/etc/php.ini
-
-PHP Additional .ini File: /usr/local/php/etc/php.d/
-
-Memcached install directory: /usr/local/memcached
-
-Memcached Configuration File: /etc/init.d/memcached
-
-Redis install directory: /usr/local/redis
-
-Redis Configuration File: /usr/local/redis/etc/redis.conf
-
-Web Context document root:  /data/wwwroot/default
-
-phpMyAdmin install directory: /data/wwwroot/default/phpMyAdmin
-
-Web logs directory: /data/wwwlogs
-
-Index demo url: http://<Public net IP>
-
-Opcache Control Panel url: http://<Global IP Address>/ocp.php
-
-phpmyadmin url: http://<Public net IP>/phpMyAdmin  #Pay attention to upper and lower case, rename or delete for security advice
-
-PHP Proberv url: http://<Public net IP>/ proberv.php
-
-The default ip direct access to the contents of the corresponding root directory:/data/wwwroot/default, This directory contains the home pagedemo,Opcache Control Panel,phpinfo,phpMyAdmin,Probes and other documents，Directory inside the file can be deleted, the directory can not be deleted.
+The default ip direct access to the contents of the corresponding root directory:`/data/wwwroot/default`, This directory contains the home pagedemo, Opcache Control Panel, phpinfo, phpMyAdmin, Probes and other documents，Directory inside the file can be deleted, the directory can not be deleted.
 
 ## MySQL/MariaDB databases management
 _NOTE:_
 
 Use following URL to open phpMyAdmin page:
 
-http://<Public net IP>/phpMyAdmin
+`http://<Public net IP>/phpMyAdmin`
 
 phpMyAdmin is an application for MySQL databases management. With it you can create, alter, drop, delete, import and export MySQL database tables. You can also run MySQL queries, optimize, repair and check tables, change collation.
 
@@ -95,7 +75,7 @@ As shown below:
 
 ### Change MySQL/MariaDB root password
 ```
-cd  /root/oneinstack  # Must enter the directory execution under oneinstack
+cd /root/oneinstack  # Must enter the directory execution under oneinstack
 ./reset_db_root_password.sh
 ```
 
@@ -120,7 +100,7 @@ As shown below:
 
 Use following URL to open phpMyAdmin page:
 
-http://<Public net IP>/phpMyAdmin
+`http://<Public net IP>/phpMyAdmin`
 
 ### Delete a MySQL/MariaDB Database
 #### Method 1
@@ -136,7 +116,7 @@ As shown below:
 
 Use following URL to open phpMyAdmin page:
 
-http://<Public net IP>/phpMyAdmin
+`http://<Public net IP>/phpMyAdmin`
 
 ### Create a Database User
 For security purposes, we usually create a unique database connection account for each web application(Account name can not be root).
@@ -159,7 +139,7 @@ For security reasons, OneinStack only allows the cloud host localhost to connect
 2. Database authorization
 
 Remote Connection Create a new account（Account name can not be root）
-E.g:add a user named db_user, password db_pass，Authorized as % （% Represents all ip can connect, you can set the designated ip）db_name database all authority, the commands are as follows
+E.g:add a user named `db_user`, password `db_pass`，Authorized as `%` （% Represents all ip can connect, you can set the designated ip）`db_name` database all authority, the commands are as follows
 ```
 # mysql  -uroot  -p
 MySQL [(none)]> grant all privileges on db_name.* to db_user@'%' identified by 'db_pass';  # Authorization statement，Special attention to the semicolon
@@ -172,7 +152,7 @@ As shown below:
 ## How to manage virtual host
 ### How to add a virtual host
 ```
-cd  /root/oneinstack  # Must enter the directory execution under oneinstack
+cd /root/oneinstack  # Must enter the directory execution under oneinstack
 ./vhost.sh  #NOTE: If no SSL certificate is purchased，SSL under Apache please enter n
 ```
 
@@ -180,10 +160,11 @@ Create PHP vhost
 As shown below:
 ![lnmptphpvhost](https://static.oneinstack.com/images/docs/lnmptphpvhost.png)
 
-In the above figure, the directory is the root directory of the Web site，the script is created automatically，Upload the code to the directory when deploying the site(the directory, subdirectories, and file permissions are all:www), Add a virtual host will automatically create this directory.
+In the above figure, the directory is the root directory of the Web site，the script is created automatically，Upload the code to the directory when deploying the site(the directory, subdirectories, and file permissions are all:`www`), Add a virtual host will automatically create this directory.
 Nginx the configuration file path is:
-/usr/local/nginx/conf/vhost/demo.oneinstack.com.conf (demo.oneinstack.com Is the domain name that is bound)
-Nginx the rewrite file path is: /usr/local/nginx/conf/rewrite/wordpress.conf
+`/usr/local/nginx/conf/vhost/demo.oneinstack.com.conf` (demo.oneinstack.com Is the domain name that is bound)
+Nginx the rewrite file path is: `/usr/local/nginx/conf/rewrite/wordpress.conf`
+
 Create JAVA vhost
 As shown below:
 ![lnmptjavavhost](https://static.oneinstack.com/images/docs/lnmptjavavhost.png)
@@ -195,7 +176,7 @@ Tomcat the configuration file path is:/usr/local/tomcat/conf/vhost/demo.oneinst
 ### How to delete a virtual host
 ```
 cd  /root/oneinstack  # Must enter the directory execution under oneinstack
-./vhost.sh del
+./vhost.sh --del
 ```
 
 As shown below:
@@ -203,7 +184,7 @@ As shown below:
 
 ## How to manage FTP User Accounts
 ```
-cd  /root/oneinstack  # Must enter the directory execution under oneinstack
+cd /root/oneinstack  # Must enter the directory execution under oneinstack
 ./pureftpd_vhost.sh  #Do not sh pureftpd_vhost.sh such execution
 ```
 
@@ -280,7 +261,7 @@ service memcached {start|stop|status|restart|reload}
 
 ## How to upgrade
 ```
-cd  /root/oneinstack  # Must enter the directory execution under oneinstack
+cd /root/oneinstack  # Must enter the directory execution under oneinstack
 ./upgrade.sh  # Do not sh upgrade.sh or bash upgrade.sh such execution
 ```
 
@@ -307,28 +288,28 @@ As shown below:
 
 ## More
 ### How to deploy a PHP website on a server
-Create the database required for the site，reference《Create a database》
-Add a virtual host，reference《How to add a virtual host》Create PHP vhost
-Create an FTP account，reference《How to manage FTP accounts》
-Deploy the code to the site root directory
+1. Create the database required for the site，reference《Create a database》
+2. Add a virtual host，reference《How to add a virtual host》Create PHP vhost
+3. Create an FTP account，reference《How to manage FTP accounts》
+4. Deploy the code to the site root directory
 
-NOTE:Ftp upload code do not need to modify permissions，default is already www; Download the code in server , you must modify the site root and subdirectories,Directory file permissions are www; If there is a problem with site permissions，Please refer to《About site root permissions》
+_NOTE:_ Ftp upload code do not need to modify permissions，default is already `www`; Download the code in server, you must modify the site root and subdirectories, Directory file permissions are `www`; If there is a problem with site permissions，Please refer to《About site root permissions》
 
 wget Download the code to deploy a WordPress，As shown below:
 ![wordpress_download](https://static.oneinstack.com/images/docs/wordpress_download.png)
 
-Access http://www.oneinstack.com，enter the database address（localhost）， user named（root），password（database root password），。
+Access `http://www.oneinstack.com`，enter the database address（`localhost`）， user named（`root`），password（database root password），。
 
 As shown below:
 ![wordpress_dbinfo](https://static.oneinstack.com/images/docs/wordpress_dbinfo.png)
 
 ### How to deploy a JAVA website on a server
-Create the database required for the site，reference《Create a database》
-Add a virtual host，reference《How to add a virtual host》Create JAVA vhost
-Create an FTP account，reference《How to manage FTP accounts》
-Deploy the code to the site root directory
+1. Create the database required for the site，reference《Create a database》
+2. Add a virtual host，reference《How to add a virtual host》Create JAVA vhost
+3. Create an FTP account，reference《How to manage FTP accounts》
+4. Deploy the code to the site root directory
 
-NOTE:Ftp upload code do not need to modify permissions，default is already www; Download the code in server , you must modify the site root and subdirectories,Directory file permissions are www; If there is a problem with site permissions，Please refer to《About site root permissions》
+_NOTE:_Ftp upload code do not need to modify permissions，default is already www; Download the code in server , you must modify the site root and subdirectories,Directory file permissions are www; If there is a problem with site permissions，Please refer to《About site root permissions》
 
 As shown below:
 ![javademo](https://static.oneinstack.com/images/docs/javademo.png)
@@ -336,16 +317,16 @@ As shown below:
 Create deploy JAVA website:
 
 The default mirror is static and dynamic separation, that is, nginx handles static resources (JSS, CCC, pictures, etc.), and the rest goes to Tomcat processing.
-The default (non binding domain) corresponding to the site root directory /data/wwwroot/default (not webapps), the deployment of code recommendations will pack War (such as example.war, jar XF example.war, unzip: note that permissions must be WWW), the code into the corresponding web site root directory.
+The default (non binding domain) corresponding to the site root directory `/data/wwwroot/default` (not webapps), the deployment of code recommendations will pack War (such as example.war, jar xf example.war, unzip: note that permissions must be `www`), the code into the corresponding web site root directory.
 
-If you upload the code, the directory structure is /data/wwwroot/default/WEB-INF, and the access address is: http://IP
-If you upload the code, the directory structure is: /data/wwwroot/default/example/WEB-INF, access the web site address is: http://IP/example.
+If you upload the code, the directory structure is `/data/wwwroot/default/WEB-INF`, and the access address is: `http://IP`
+If you upload the code, the directory structure is: `/data/wwwroot/default/example/WEB-INF`, access the web site address is: `http://IP/example`.
 
-NOTE：
+_NOTE:_
 
-The war package can also be uploaded to the corresponding web root without decompression, but you must pay attention to access paths and static resource directory issues. If you visit the site, the static loading of resources may be the reason is not, do separate static resources directly with nginx, please confirm whether nginx can find relevant static resources (nginx web site root directory: /data/wwwroot/default)
-If the vhost.sh binds the domain name, such as www.example.com, the tool automatically generates the corresponding root directory: /data/wwwroot/www.example.com, put the code in this directory.
-Tomcat parameter, please modify: /usr/local/tomcat/bin/setenv.sh
+The war package can also be uploaded to the corresponding web root without decompression, but you must pay attention to access paths and static resource directory issues. If you visit the site, the static loading of resources may be the reason is not, do separate static resources directly with nginx, please confirm whether nginx can find relevant static resources (nginx web site root directory: `/data/wwwroot/default`)
+If the vhost.sh binds the domain name, such as www.example.com, the tool automatically generates the corresponding root directory: `/data/wwwroot/www.example.com`, put the code in this directory.
+Tomcat parameter, please modify: `/usr/local/tomcat/bin/setenv.sh`
 
 ### About the PHP opcode cache
 by default,in order to reduce PHP compile time,improve performance（Opcache is recommended for production environments), The PHP environment loads the Opcache module by default(PHP7.1,7.0,5.6,5.5), Please refer to the principle:《In-depth understanding of PHP Opcode caching principles》
@@ -354,15 +335,15 @@ But this will appear PHP code updates, take 2 to 3 minutes to take effect，This
 
 #### Method 1:Uninstall Opcache
 ```
-cd  /root/oneinstack  #Must enter the directory execution under oneinstack
+cd /root/oneinstack  #Must enter the directory execution under oneinstack
 ./uninstall.sh --phpcache
 ```
 
 #### Method 2:Refresh the PHP cache
 
-Access http://<Public net IP>/ocp.php,
+Access `http://<Public net IP>/ocp.php`,
 
-Or direct access http://<Public net IP>/ocp.php?RESET=1
+Or direct access `http://<Public net IP>/ocp.php?RESET=1`
 
 As shown below:
 ![resetocp](https://static.oneinstack.com/images/docs/resetocp.png)
@@ -388,7 +369,7 @@ default only listen IP:127.0.0.1
 
 How to increase the maximum memory size of Redis?
 
-vi  /usr/local/redis/etc/redis.conf
+vi /usr/local/redis/etc/redis.conf
 
 maxmemory 1024000000  # <bytes>
 
@@ -396,7 +377,7 @@ service redis-server restart   # restart the redis for changes to take effect
 
 How to increase the maximum memory size of memcached?
 
-vi  /etc/init.d/memcached
+vi /etc/init.d/memcached
 
 CACHESIZE=256   #<Megebyte>
 
